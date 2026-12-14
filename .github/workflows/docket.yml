@@ -33,7 +33,7 @@ jobs:
       issues: ${{ steps.targets.outputs.issues }}
     steps:
       - id: targets
-        uses: burakdede/docket@523feb985a11c454c746161eb1c4ca25f2be51f3
+        uses: burakdede/docket@1b503e34d77498470e1596b1b012b15a1065f0b9
 
   reconcile:
     needs: route
@@ -42,7 +42,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-      pull-requests: read
+      pull-requests: write
       checks: read
     strategy:
       fail-fast: false
@@ -52,6 +52,6 @@ jobs:
       group: docket-issue-${{ matrix.issue }}
       queue: max
     steps:
-      - uses: burakdede/docket@523feb985a11c454c746161eb1c4ca25f2be51f3
+      - uses: burakdede/docket@1b503e34d77498470e1596b1b012b15a1065f0b9
         with:
           issue: ${{ matrix.issue }}
