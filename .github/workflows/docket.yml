@@ -4,8 +4,9 @@ on:
     types: [created, edited, deleted]
   issues:
     types: [assigned, unassigned, edited, closed, reopened]
-  pull_request_target:
-    types: [opened, edited, reopened, closed, synchronize, ready_for_review, converted_to_draft]
+  workflow_run:
+    workflows: [Docket PR signal]
+    types: [completed]
   check_run:
     types: [completed]
   push:
@@ -32,7 +33,7 @@ jobs:
       issues: ${{ steps.targets.outputs.issues }}
     steps:
       - id: targets
-        uses: burakdede/docket@1629871377f5108fb2d907889f5763b0b141abc8
+        uses: burakdede/docket@523feb985a11c454c746161eb1c4ca25f2be51f3
 
   reconcile:
     needs: route
@@ -51,6 +52,6 @@ jobs:
       group: docket-issue-${{ matrix.issue }}
       queue: max
     steps:
-      - uses: burakdede/docket@1629871377f5108fb2d907889f5763b0b141abc8
+      - uses: burakdede/docket@523feb985a11c454c746161eb1c4ca25f2be51f3
         with:
           issue: ${{ matrix.issue }}
